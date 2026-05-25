@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currículo Web | Antonio de Padua Ferreira da Silva</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --bg2: #0b1024;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text: #f4f7fb;
+      --muted: #b7c0d1;
+      --accent: #7c5cff;
+      --accent2: #00d4ff;
+      --accent3: #00ffb3;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124, 92, 255, 0.25), transparent 30%),
+        radial-gradient(circle at top right, rgba(0, 212, 255, 0.18), transparent 28%),
+        radial-gradient(circle at bottom center, rgba(0, 255, 179, 0.12), transparent 30%),
+        linear-gradient(135deg, var(--bg), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+      padding: 32px 0 60px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 20px;
+    }
+
+    .profile-card,
+    .content-card,
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-card {
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.18), rgba(0, 212, 255, 0.08));
+      pointer-events: none;
+    }
+
+    .photo-wrap {
+      position: relative;
+      z-index: 1;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1.15;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      margin-bottom: 18px;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .name {
+      position: relative;
+      z-index: 1;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .role {
+      position: relative;
+      z-index: 1;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .mini-info {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .mini-info div {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .content-card {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .content-card::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -80px;
+      top: -90px;
+      background: radial-gradient(circle, rgba(0,212,255,0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .headline {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      max-width: 760px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .badges {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .badge {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(124,92,255,0.18), rgba(0,212,255,0.12));
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #eaf2ff;
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    .section-card {
+      padding: 22px;
+      grid-column: span 6;
+    }
+
+    .section-card.full {
+      grid-column: span 12;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 18px rgba(0,212,255,0.55);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      line-height: 1.55;
+    }
+
+    .info-item strong {
+      color: #ffffff;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .timeline-item h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item .meta {
+      color: #dbe7ff;
+      font-size: 0.92rem;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 28px;
+      font-size: 0.92rem;
+      padding-bottom: 10px;
+    }
+
+    .floating {
+      position: fixed;
+      inset: auto 18px 18px auto;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .floating button {
+      border: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .section-card {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(94%, 100%);
+      }
+
+      .content-card,
+      .profile-card,
+      .section-card {
+        padding: 18px;
+        border-radius: 20px;
+      }
+
+      .headline {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <aside class="profile-card">
+        <div class="photo-wrap">
+          <img src="p4.jpg" alt="Foto de perfil de Antonio de Padua Ferreira da Silva">
+        </div>
+        <div class="name">ANTONIO DE PADUA FERREIRA DA SILVA</div>
+        <div class="role">Músico • Educador • Desenvolvedor de Sistemas</div>
+
+        <div class="mini-info">
+          <div><strong>Nascimento:</strong> 30/05/1977</div>
+          <div><strong>Nacionalidade:</strong> Brasileira</div>
+          <div><strong>Estado civil:</strong> Solteiro</div>
+          <div><strong>Cidade:</strong> Iguatu - CE</div>
+        </div>
+      </aside>
+
+      <main class="content-card">
+        <h1 class="headline">Currículo Web</h1>
+        <p class="subtitle">
+          Perfil profissional com experiência em educação musical, tecnologia, desenvolvimento de sistemas e atuação em ambientes educacionais e corporativos. 
+          Este layout foi desenhado para transmitir modernidade, clareza e impacto visual.
+        </p>
+
+        <div class="badges">
+          <span class="badge">HTML5</span>
+          <span class="badge">CSS3</span>
+          <span class="badge">JavaScript</span>
+          <span class="badge">Responsivo</span>
+          <span class="badge">Pithon</span>
+          <span class="badge">Java</span>
+          <span class="badge">Kotlin</span>
+          <span class="badge">SQL</span>
+          <span class="badge">SGBD</span>
+          <span class="badge">Desenvolvedor Android</span>
+          <span class="badge">Desenvolvedor Web Sistemas</span>
+          <span class="badge">Engenharia de Software</span>
+          <span class="badge">Músico</span>
+          <span class="badge">Compositor</span>
+          <span class="badge">Produtor Musical</span>
+          <span class="badge">Cantor</span>
+        </div>
+      </main>
+    </section>
+
+    <section class="grid">
+      <article class="section-card">
+        <div class="section-title">Dados Pessoais</div>
+        <div class="info-list">
+          <div class="info-item"><strong>Nome:</strong> Antonio de Padua Ferreira da Silva</div>
+          <div class="info-item"><strong>Sexo:</strong> Masculino</div>
+          <div class="info-item"><strong>Cor/Raça:</strong>Parda</div>
+          <div class="info-item"><strong>Naturalidade:</strong> Barbalha</div>
+          <div class="info-item"><strong>Estado Natal:</strong> Ceará</div>
+          <div class="info-item"><strong>E-mail:</strong> paduamusical@gmail.com / sistematdesenvolvimento@gmail.com</div>
+          <div class="info-item"><strong>CPF:</strong> 765.334.763-00</div>
+          <div class="info-item"><strong>Registro Profissional:</strong> 03853</div>
+        </div>
+      </article>
+
+      <article class="section-card">
+        <div class="section-title">Contato</div>
+        <div class="info-list">
+          <div class="info-item"><strong>Endereço:</strong> Agenor Araújo, 254 - Skina Drinks</div>
+          <div class="info-item"><strong>Bairro:</strong> Jardim Iguatu</div>
+          <div class="info-item"><strong>Cidade:</strong> Iguatu</div>
+          <div class="info-item"><strong>Estado:</strong> Ceará</div>
+          <div class="info-item"><strong>CEP:</strong> 63500-384</div>
+          <div class="info-item"><strong>Telefone residencial:</strong> 88-99828-5701</div>
+          <div class="info-item"><strong>Celular:</strong> 88-99828-5701</div>
+          <div class="info-item"><strong>website1:</strong> https://paduamusical.github.io/Paduahomepage/</div>
+          <div class="info-item"><strong>Portfólio:</strong> https://paduamusical.github.io/Portfolio/</div>
+
+        </div>
+      </article>
+
+      <article class="section-card full">
+        <div class="section-title">Resumo Profissional</div>
+        <div class="info-item">
+          Profissional com trajetória em <strong>música, educação, tecnologia e desenvolvimento de sistemas</strong>. 
+          Atuou como professor de arte e cultura, sócioeducador, auxiliar de padaria e analista/desenvolvedor de sistemas. 
+          Possui formação acadêmica em Letras e Tecnologia, além de diversos cursos complementares nas áreas de pedagogia, música, vocação técnica e empreendedorismo.
+        </div>
+      </article>
+
+      <article class="section-card full">
+        <div class="section-title">Experiência Profissional</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>Auxiliar de Padaria — Atacadão LAG</h3>
+            <p>Área de atuação: Alimentação</p>
+            <p class="meta">Admissão: 20/03/2026 | Desligamento: 02/05/2026</p>
+            <p>Atividades: processo de fabricação de pães, organização e limpeza do ambiente, vendas no balcão e produção dos produtos da padaria.</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Sócioeducador — Compplexo Mais Infância Barbalha</h3>
+            <p>Área de atuação: Educacional</p>
+            <p class="meta">Admissão: 17/08/2021 | Desligamento: 04/03/2025</p>
+            <p>Atividades: aulas de música nas áreas de teclado, canto coral, violão e educação social.</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Analista de Sistema e Desenvolvedor de Sistemas — SISTEMAT</h3>
+            <p>Área de atuação: Informática / Programação / Software</p>
+            <p class="meta">Admissão: 22/01/2018</p>
+            <p>Atividades: desenvolvimento de software para plataformas mobile, páginas web, sistemas de informação comercial e banco de dados.</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Professor de Arte e Cultura — SESC Iguatu Ceará</h3>
+            <p>Área de atuação: Educação</p>
+            <p class="meta">Admissão: 03/08/2009</p>
+            <p>Atividades: aulas de acordeon, teclado musical, canto coral, flauta doce e professor de música no ensino fundamental.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="section-card full">
+        <div class="section-title">Formação Acadêmica</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>Letras — Estácio Polo Iguatu Ceará</h3>
+            <p>Grau de instrução: Graduação Incopleta</p>
+            <p class="meta">Início: 19/08/2019 | Trancada</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas — Estácio</h3>
+            <p>Grau de instrução: Graduação completa</p>
+            <p class="meta">Início: 27/09/2016 | Término: 27/12/2019</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="section-card full">
+        <div class="section-title">Formação Adicional</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>Letras Inglês com Formação Pedagógica — Estácio de SA Polo Iguatu Ceará</h3>
+            <p>Classificação: Graduação</p>
+            <p class="meta">Início: 19/08/2019 | Trancada | Em andamento</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Como Formalizar Negócios — Sebrae</h3>
+            <p>Classificação: Curso Técnico</p>
+            <p class="meta">Início: 22/02/2018 | Término: 24/03/2018 | Carga horária: 4:00</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Sua Startup Está Pronta para Arrecadar Recursos — Sebrae</h3>
+            <p>Classificação: Curso Técnico</p>
+            <p class="meta">Início: 20/02/2018 | Término: 07/03/2018 | Carga horária: 3:00</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Processo Seletivo — Faculdade Estácio</h3>
+            <p>Classificação: Qualificação</p>
+            <p class="meta">Início: 05/12/2017 | Término: 05/12/2017 | Carga horária: 5:00</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Aula Nacional com Roberto Medina Rock in Rio — Faculdade Estácio</h3>
+            <p>Classificação: Qualificação</p>
+            <p class="meta">Início: 04/12/2017 | Término: 11/07/2019 | Carga horária: 5:00</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>A Penetração da Cultura Norte Americana no Brasil a Partir de 1941</h3>
+            <p>Classificação: Capacitação</p>
+            <p class="meta">Estácio de SA polo de Juazeiro do Norte | Carga horária: 5:00</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Eletricista de Rede BT e MT — CEDESA</h3>
+            <p>Classificação: Capacitação</p>
+            <p class="meta">Carga horária: 400:00</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Pedagogia — PUC-SP</h3>
+            <p>Classificação: Capacitação</p>
+            <p class="meta">Carga horária: 200:00</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Editoração de Partitura — Governo do Estado do Ceará</h3>
+            <p>Classificação: Capacitação</p>
+            <p class="meta">Carga horária: 120:00</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Técnica Vocal — Festival de Música Eleazar de Carvalho</h3>
+            <p>Classificação: Capacitação</p>
+            <p class="meta">Carga horária: 200:00</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Teclado Musical — Governo do Estado do Ceará</h3>
+            <p>Classificação: Capacitação</p>
+            <p class="meta">Carga horária: 120:00</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="footer">
+      Currículo web moderno e futurista • HTML5 + CSS + JavaScript
+    </div>
+  </div>
+
+  <div class="floating">
+    <button onclick="window.print()">Imprimir / PDF</button>
+    <button onclick="scrollToTop()">Topo</button>
+  </div>
+
+  <script>
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Pequeno efeito de entrada
+    document.addEventListener("DOMContentLoaded", () => {
+      const cards = document.querySelectorAll(".profile-card, .content-card, .section-card");
+      cards.forEach((card, index) => {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(20px)";
+        card.style.transition = "all 0.7s ease";
+        setTimeout(() => {
+          card.style.opacity = "1";
+          card.style.transform = "translateY(0)";
+        }, 120 * index);
+      });
+    });
+  </script>
+</body>
+</html>
